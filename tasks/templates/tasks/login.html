@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Task Manager</title>
+  <link rel="stylesheet" href="{% static 'tasks/css/styles.css' %}">
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Login</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Login</button>
+    </form>
+    <p>Don’t have an account? <a href="{% url 'register' %}">Register here</a></p>
+    <p><a href="{% url 'index' %}">⬅ Back to Home</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="{% static 'tasks/css/styles.css' %}">
+</head>
+<body>
+  <header class="header">
+    <h1>Task Manager</h1>
+    <nav class="auth-links">
+      {% if user.is_authenticated %}
+        <span>Welcome, {{ user.username }}!</span>
+        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <!-- Show form only if logged in -->
+  {% if user.is_authenticated %}
+  <section class="task-form-section">
+    <form id="task-form" method="post">
+      {% csrf_token %}
+      <input type="text" id="title" placeholder="Title" required>
+      <input type="text" id="description" placeholder="Description" required>
+      <input type="date" id="due_date" required>
+      <button type="submit">Add Task</button>
+    </form>
+  </section>
+  {% else %}
+  <section class="login-message">
+    <p>Please <a href="{% url 'login' %}">login</a> or 
+       <a href="{% url 'register' %}">register</a> to manage tasks.</p>
+  </section>
+  {% endif %}
+
+  <section class="task-list-section">
+    <h2>Your Tasks</h2>
+    <div id="task-list"></div>
+  </section>
+
+  <script src="{% static 'tasks/js/main.js' %}"></script>
+</body>
+</html>

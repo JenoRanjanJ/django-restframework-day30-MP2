@@ -1,0 +1,213 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Body */
+body {
+  background-color: #070c0e;
+  color: #fff;
+  line-height: 1.6;
+}
+
+/* Header */
+.header {
+  background: #1a1a2e;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #bafd02;
+}
+
+.header h1 {
+  color: #bafd02;
+  font-size: 24px;
+}
+
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-links a,
+.logout-btn {
+  color: #bafd02;
+  text-decoration: none;
+  font-weight: bold;
+  border: 2px solid #bafd02;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: 0.3s;
+  background: transparent;
+  cursor: pointer;
+}
+
+.auth-links a:hover,
+.logout-btn:hover {
+  background: #bafd02;
+  color: #000;
+}
+
+/* Task Form */
+.task-form-section {
+  background: #1e1e2f;
+  width: 80%;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  border: 2px solid #bafd02;
+  border-radius: 12px;
+}
+
+#task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#task-form input,
+#task-form button {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+#task-form input {
+  border: 1px solid #ccc;
+}
+
+#task-form button {
+  background: #bafd02;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#task-form button:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Task List */
+.task-list-section {
+  width: 80%;
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+.task-list-section h2 {
+  margin-bottom: 15px;
+  color: #bafd02;
+}
+
+.task-card {
+  background: #222;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #bafd02;
+  border-radius: 10px;
+}
+
+.task-card h3 {
+  margin-bottom: 8px;
+  color: #bafd02;
+}
+
+.task-card button {
+  margin-right: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.task-card button:first-of-type {
+  background: #28a745;
+  color: white;
+}
+
+.task-card button:first-of-type:hover {
+  background: #218838;
+}
+
+.task-card button:last-of-type {
+  background: #dc3545;
+  color: white;
+}
+
+.task-card button:last-of-type:hover {
+  background: #c82333;
+}
+
+/* Auth Pages (Login & Register) */
+.auth-container {
+  width: 400px;
+  margin: 80px auto;
+  padding: 30px;
+  background: #1e1e2f;
+  border: 2px solid #bafd02;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 20px;
+  color: #bafd02;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.auth-container input {
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.auth-container button {
+  background: #bafd02;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-container button:hover {
+  background: #fff;
+  color: #000;
+}
+
+.auth-container a {
+  color: #bafd02;
+  text-decoration: none;
+}
+
+.auth-container a:hover {
+  text-decoration: underline;
+}
+
+/* Login message (when not logged in) */
+.login-message {
+  text-align: center;
+  margin: 30px auto;
+  font-size: 18px;
+}
+
+.login-message a {
+  color: #bafd02;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.login-message a:hover {
+  text-decoration: underline;
+}

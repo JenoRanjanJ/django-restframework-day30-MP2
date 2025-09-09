@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Manager</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'tasks/css/styles.css' %}">
+</head>
+<body>
+  <nav class="topbar">
+    <a href="{% url 'index' %}" class="brand">Task Manager</a>
+    <div class="nav-right">
+      {% if user.is_authenticated %}
+        <span class="user">Hi, {{ user.username }}</span>
+        <form id="logout-form" method="post" action="{% url 'logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button class="btn" type="submit">Logout</button>
+        </form>
+      {% else %}
+        <a class="btn" href="{% url 'login' %}">Login</a>
+        <a class="btn" href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{% static 'tasks/js/main.js' %}"></script>
+</body>
+</html>
